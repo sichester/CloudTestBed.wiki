@@ -1,0 +1,5 @@
+# The patterns:
+
+1. Valet Token: Give the user a token that allows them to directly query a data store from their client. The pattern is intended to reduce the amount of computational cycles required and push the user over to data cycles which are cheaper (costwise) in the cloud.
+
+2. Cache: Push static read data into a secondary database in a XML format which can be retrieved and displayed on the end user client without invoking the underlying data store and it's computational model. Store response stream not the entity relationships. Again, this pattern should reduce the computational cycles required to service the end user. The secondary database should accept the valet token from the first pattern and allow direct access to the stored response stream. If the response stream is not in the cache a secondary process will be required to query the underlying data model and place the response stream in the cache with an appropriate key. Consider using DocumentDB as cache mech.
